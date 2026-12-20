@@ -1,4 +1,4 @@
-namespace core;
+namespace distributed_snapshot_core;
 
 import std;
 

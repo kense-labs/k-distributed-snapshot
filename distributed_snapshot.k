@@ -1,7 +1,7 @@
 namespace distributed_snapshot;
 
 import std;
-import .internal.core;
+import .internal.distributed_snapshot_core;
 
 struct SnapReceiver {
     installed_term:  i64 = 1,
@@ -24,7 +24,7 @@ fn snapshot_diagnostic(rc: i64) -> const u8[:] {
 }
 
 fn expected_crc(term: i64, idx: i64, total: i64) -> i64 {
-    return core::snap_crc(term, idx, total);
+    return distributed_snapshot_core::snap_crc(term, idx, total);
 }
 
 fn load_snapshot(st: SnapReceiver&, term: i64, snap_idx: i64, chunk_no: i64, total_chunks: i64, crc: i64) -> SnapReply {
@@ -34,7 +34,7 @@ fn load_snapshot(st: SnapReceiver&, term: i64, snap_idx: i64, chunk_no: i64, tot
     if chunk_no != st.received_chunks {
         return SnapReply { ok: false, rc: 2, installed: false, received: st.received_chunks };
     }
-    if crc != core::snap_crc(term, snap_idx, total_chunks) {
+    if crc != distributed_snapshot_core::snap_crc(term, snap_idx, total_chunks) {
         return SnapReply { ok: false, rc: 3, installed: false, received: st.received_chunks };
     }
     st.received_chunks += 1;
