@@ -1,6 +1,6 @@
 package {
     name = "distributed_snapshot"
-    version = "0.1.1"
+    version = "0.1.2"
     license = "MIT"
     edition = "2026"
     description = "K0798 K 状态快照传输 (数据与存储 / 分布式协调)"
