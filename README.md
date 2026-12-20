@@ -1,6 +1,6 @@
 # k-distributed-snapshot
 
-K0798 · 状态快照传输 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0798 · 状态快照传输 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 分块状态快照原子安装器，校验快照任期/索引单调递增、块序号连续及完整性校验和，末块验证通过后才安装生效。
 
@@ -11,7 +11,7 @@ K0798 · 状态快照传输 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import distributed_snapshot;`：
 
 ```sh
-k add kense-labs/k-distributed-snapshot --version "^0.1.0"
+k add kense-labs/k-distributed-snapshot --version "^0.1.1"
 k lock
 k audit
 ```
